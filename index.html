@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portofolio • Naufal Adnan Zaelani</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    /* ===== ROOT VARIABLES (LIGHT MODE) ===== */
+    :root {
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --shadow: 0 20px 60px rgba(0,0,0,0.08);
+      --shadow-hover: 0 8px 25px rgba(0,0,0,0.1);
+      --accent: #3b82f6;
+      --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      --badge-bg: #e2e8f0;
+      --input-bg: #f1f5f9;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===== DARK MODE ===== */
+    [data-theme="dark"] {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #2d3a4f;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --shadow: 0 20px 60px rgba(0,0,0,0.5);
+      --shadow-hover: 0 8px 25px rgba(0,0,0,0.6);
+      --badge-bg: #334155;
+      --input-bg: #2d3a4f;
+    }
+
+    /* ===== RESET & GLOBAL ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 2rem;
+      box-shadow: var(--shadow);
+      padding: 2.5rem 2rem;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    /* ===== DARK MODE TOGGLE ===== */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      border-radius: 50px;
+      padding: 0.6rem 1.2rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+    }
+    .theme-toggle:hover {
+      transform: scale(1.05);
+      box-shadow: var(--shadow-hover);
+    }
+    .theme-toggle i {
+      font-size: 1.2rem;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1 { font-size: 2.8rem; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { font-size: 1.8rem; font-weight: 600; margin-bottom: 1.5rem; }
+    h3 { font-weight: 600; margin-bottom: 0.25rem; }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      padding: 0.2rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-on-load {
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      gap: 1.5rem;
+    }
+
+    .hero-left .title {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-left .subhead {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 450px;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .socials a {
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      margin-right: 1rem;
+      transition: all var(--transition);
+      display: inline-block;
+    }
+    .socials a:hover {
+      color: var(--accent);
+      transform: translateY(-4px) scale(1.1);
+    }
+
+    .hero-right .avatar {
+      width: 120px;
+      height: 120px;
+      background: var(--accent-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+      transition: transform var(--transition);
+    }
+    .hero-right .avatar:hover {
+      transform: rotate(8deg) scale(1.05);
+    }
+
+    /* ===== GRID ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .skill-card, .project-card {
+      background: var(--bg-card-hover);
+      padding: 1.2rem 1.5rem;
+      border-radius: 1.2rem;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      cursor: default;
+    }
+    .skill-card:hover, .project-card:hover {
+      background: var(--bg-card);
+      border-color: var(--border-color);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .skill-card i {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      transition: transform var(--transition);
+    }
+    .skill-card:hover i {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .project-card .project-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .project-card .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0.3rem 0 0.6rem;
+    }
+    .project-card .tech-tag {
+      display: inline-block;
+      background: var(--badge-bg);
+      font-size: 0.7rem;
+      padding: 0.15rem 0.8rem;
+      border-radius: 12px;
+      margin-right: 0.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      background: var(--text-primary);
+      color: var(--bg-card);
+      padding: 0.6rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 2px solid var(--text-primary);
+    }
+    .btn-outline:hover {
+      background: var(--text-primary);
+      color: var(--bg-card);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0 0.5rem;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px dashed var(--border-color);
+      margin: 2.5rem 0;
+      transition: border-color var(--transition);
+    }
+
+    /* ===== FORM KONTAK ===== */
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .contact-form .full-width {
+      grid-column: 1 / -1;
+    }
+    .contact-form label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: var(--input-bg);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: var(--text-primary);
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+    }
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .contact-form .btn {
+      width: fit-content;
+      background: var(--accent-gradient);
+      color: white;
+      padding: 0.8rem 2.5rem;
+      font-size: 1rem;
+    }
+    .contact-form .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(59,130,246,0.4);
+    }
+
+    /* ===== FORM NOTIF ===== */
+    .form-notif {
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+      display: none;
+      font-weight: 600;
+      animation: fadeInUp 0.4s ease;
+    }
+    .form-notif.success {
+      display: block;
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .form-notif.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    [data-theme="dark"] .form-notif.success {
+      background: #064e3b;
+      color: #a7f3d0;
+    }
+    [data-theme="dark"] .form-notif.error {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+      transition: color var(--transition);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+      .contact-form .full-width {
+        grid-column: 1;
+      }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 1.5rem 1rem; }
+      h1 { font-size: 2.2rem; }
+      .hero { flex-direction: column; align-items: start; }
+      .hero-right { align-self: center; }
+      .avatar { width: 100px; height: 100px; font-size: 2.8rem; }
+      .theme-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 0.4rem 0.9rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== DARK MODE TOGGLE ===== -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
+    <i class="fas fa-moon" id="themeIcon"></i>
+    <span id="themeText">Dark</span>
+  </button>
+
+  <div class="container">
+
+    <!-- ===== HERO ===== -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="title animate-on-load delay-1">👋 Halo, saya</div>
+        <h1 class="animate-on-load delay-2">Naufal Adnan Zaelani</h1>
+        <div class="subhead animate-on-load delay-3">
+          <span class="badge">⚡ Fullstack Developer</span>
+          <span class="badge" style="background:#dbeafe;">🚀 UI/UX Enthusiast</span>
+        </div>
+        <p style="margin: 0.75rem 0 1.2rem; color: var(--text-secondary); max-width: 400px;" class="animate-on-load delay-3">
+          Membangun solusi digital yang fungsional & estetik. Suka eksplorasi tech terbaru.
+        </p>
+        <div class="socials animate-on-load delay-4">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="hero-right animate-on-load delay-2">
+        <div class="avatar float-animation">NAZ</div>
+      </div>
+    </div>
+
+    <!-- ===== SKILLS ===== -->
+    <h2 class="animate-on-load delay-3"><i class="fas fa-code" style="color:var(--accent); margin-right: 10px;"></i> Tech Stack</h2>
+    <div class="grid-2">
+      <div class="skill-card animate-on-load delay-3"><i class="fab fa-html5"></i><h3>HTML & CSS</h3><p style="color:var(--text-muted);">Tailwind, Bootstrap, responsive</p></div>
+      <div class="skill-card animate-on-load delay-4"><i class="fab fa-js"></i><h3>JavaScript</h3><p style="color:var(--text-muted);">ES6+, React, Next.js</p></div>
+      <div class="skill-card animate-on-load delay-4"><i class="fab fa-python"></i><h3>Python</h3><p style="color:var(--text-muted);">Flask, FastAPI, Django</p></div>
+      <div class="skill-card animate-on-load delay-5"><i class="fas fa-database"></i><h3>Database</h3><p style="color:var(--text-muted);">PostgreSQL, MongoDB, Firebase</p></div>
+    </div>
+
+    <!-- ===== PROJECTS ===== -->
+    <h2 class="animate-on-load delay-4"><i class="fas fa-folder-open" style="color:var(--accent); margin-right: 10px;"></i> Project Unggulan</h2>
+    <div class="grid-2">
+      <div class="project-card animate-on-load delay-4">
+        <div class="project-title">🌐 E-Commerce API</div>
+        <div class="project-desc">RESTful API dengan auth JWT, payment gateway, dan admin panel.</div>
+        <div>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Express</span>
+          <span class="tech-tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="project-card animate-on-load delay-4">
+        <div class="project-title">📱 Weather App</div>
+        <div class="project-desc">Real-time weather & 7-day forecast, dengan geolocation & search city.</div>
+        <div>
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Tailwind</span>
+          <span class="tech-tag">OpenWeather</span>
+        </div>
+      </div>
+      <div class="project-card animate-on-load delay-5">
+        <div class="project-title">🎯 Task Manager</div>
+        <div class="project-desc">Drag & drop task board, kolaborasi tim, notifikasi real-time.</div>
+        <div>
+          <span class="tech-tag">Next.js</span>
+          <span class="tech-tag">Prisma</span>
+          <span class="tech-tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="project-card animate-on-load delay-5">
+        <div class="project-title">📊 Dashboard Analytics</div>
+        <div class="project-desc">Visualisasi data interaktif dengan filter & export CSV/PDF.</div>
+        <div>
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Plotly</span>
+          <span class="tech-tag">Django</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FORM KONTAK ===== -->
+    <hr />
+    <h2 class="animate-on-load delay-5"><i class="fas fa-paper-plane" style="color:var(--accent); margin-right: 10px;"></i> Kirim Pesan</h2>
+    <form class="contact-form" id="contactForm">
+      <div class="animate-on-load delay-5">
+        <label for="name"><i class="fas fa-user"></i> Nama Lengkap</label>
+        <input type="text" id="name" placeholder="Masukkan nama" required />
+      </div>
+      <div class="animate-on-load delay-5">
+        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="email" placeholder="email@kamu.com" required />
+      </div>
+      <div class="full-width animate-on-load delay-5">
+        <label for="message"><i class="fas fa-comment"></i> Pesan</label>
+        <textarea id="message" placeholder="Tulis pesan kamu di sini..." required></textarea>
+      </div>
+      <div class="full-width animate-on-load delay-5" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+        <button type="submit" class="btn">
+          <i class="fas fa-paper-plane"></i> Kirim Pesan
+        </button>
+        <span style="color: var(--text-muted); font-size: 0.9rem;">*Respons dalam 24 jam</span>
+      </div>
+    </form>
+    <div id="formNotif" class="form-notif"></div>
+
+    <!-- ===== CTA / CONTACT ===== -->
+    <hr />
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+      <div>
+        <h2 style="margin-bottom: 0.2rem;">📬 Kolaborasi?</h2>
+        <p style="color: var(--text-muted);">Siap bantu wujudkan ide kamu jadi produk nyata.</p>
+      </div>
+      <div class="cta-group">
+        <a href="#" class="btn"><i class="fas fa-envelope"></i> Email Saya</a>
+        <a href="#" class="btn btn-outline"><i class="fas fa-file-alt"></i> Lihat CV</a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-code"></i> dibuild dengan HTML, CSS, & JavaScript • 2026
+    </div>
+
+  </div>
+
+  <script>
+    // ===== DARK MODE TOGGLE =====
+    const htmlRoot = document.getElementById('html-root');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    let currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+      htmlRoot.setAttribute('data-theme', 'dark');
+      themeIcon.className = 'fas fa-sun';
+      themeText.textContent = 'Light';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlRoot.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        htmlRoot.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+        themeIcon.className = 'fas fa-moon';
+        themeText.textContent = 'Dark';
+      } else {
+        htmlRoot.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+        themeIcon.className = 'fas fa-sun';
+        themeText.textContent = 'Light';
+      }
+    });
+
+    // ===== FORM KONTAK =====
+    const contactForm = document.getElementById('contactForm');
+    const formNotif = document.getElementById('formNotif');
+
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        formNotif.className = 'form-notif error';
+        formNotif.textContent = '⚠️ Semua field harus diisi!';
+        return;
+      }
+
+      if (!email.includes('@') || !email.includes('.')) {
+        formNotif.className = 'form-notif error';
+        formNotif.textContent = '⚠️ Email tidak valid!';
+        return;
+      }
+
+      formNotif.className = 'form-notif success';
+      formNotif.textContent = '✅ Pesan terkirim! Nanti gw balas ya bro.';
+
+      setTimeout(() => {
+        contactForm.reset();
+        setTimeout(() => {
+          formNotif.className = 'form-notif';
+          formNotif.textContent = '';
+        }, 4000);
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
